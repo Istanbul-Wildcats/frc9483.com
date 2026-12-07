@@ -212,7 +212,7 @@ const run = async () => {
   ]
   for (const r of robots) {
     await upsert(payload, { collection: 'robots', where: { slug: { equals: r.slug } } }, (l) => ({
-      name: r.name, slug: r.slug, season: r.season, game: r.game, offSeason: r.offSeason ?? false, image: r.image, seasonPhoto: r.seasonPhoto,
+      name: r.name, slug: r.slug, season: r.season, game: r.game, offSeason: r.offSeason ?? false, image: r.image,
       ...(r.cadImage ? { cadImage: r.cadImage } : {}),
       events: r.events.map((e) => ({
         event: l === 'tr' ? e.tr : e.en,
@@ -354,6 +354,7 @@ const run = async () => {
       heading: pageHeadingDefaults[l][slug],
       ...(slug === 'join' ? { intro: uiDefaults[l].joinIntro } : {}),
       ...(slug === 'contact' ? { intro: uiDefaults[l].contactIntro } : {}),
+      ...(slug === 'awards' ? { seasonPhotos: robots.filter((r) => r.seasonPhoto).map((r) => ({ season: r.season, image: r.seasonPhoto! })) } : {}),
       seo: { description: seoCopy[slug][l === 'tr' ? 0 : 1], image: team },
     }))
   }

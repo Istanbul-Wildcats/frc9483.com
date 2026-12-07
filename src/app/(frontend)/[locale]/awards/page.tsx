@@ -20,7 +20,7 @@ export default async function AwardsPage({ params }: { params: Promise<{ locale:
       {robots.filter((r) => r.awards?.length).map((r) => (
         <section key={r.id} className="wrap grid grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] items-start gap-16 pb-24">
           <div>
-            <div className="zoom h-[250px] md:h-[460px]"><Pic media={r.seasonPhoto} /></div>
+            <div className="zoom h-[250px] md:h-[460px]"><Pic media={pg.seasonPhotos.find((p) => p.season === r.season)?.image} /></div>
             <AwardBanners awards={r.awards ?? []} season={r.season} className="mt-8" />
           </div>
           <div>

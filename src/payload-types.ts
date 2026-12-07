@@ -255,6 +255,16 @@ export interface Page {
     sponsorsCta?: boolean | null;
     contactSocials?: boolean | null;
   };
+  /**
+   * Ödüller sayfasında her sezonun solunda görünen fotoğraf.
+   */
+  seasonPhotos?:
+    | {
+        season: number;
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
   seo?: {
     /**
      * Tarayıcı sekmesi ve arama sonucu başlığı. Boşsa sayfa başlığı kullanılır.
@@ -297,10 +307,6 @@ export interface Robot {
    * Robotun ürün fotoğrafı (ana sayfa, robot listesi ve robot sayfası).
    */
   image?: (number | null) | Media;
-  /**
-   * Yalnızca Ödüller sayfasında, o sezonun bölümünde görünen fotoğraf.
-   */
-  seasonPhoto?: (number | null) | Media;
   /**
    * Robotun CAD görseli; robot sayfasında ayrı bir bölümde görünür. Boşsa bölüm hiç gösterilmez.
    */
@@ -690,6 +696,13 @@ export interface PagesSelect<T extends boolean = true> {
         sponsorsCta?: T;
         contactSocials?: T;
       };
+  seasonPhotos?:
+    | T
+    | {
+        season?: T;
+        image?: T;
+        id?: T;
+      };
   seo?:
     | T
     | {
@@ -712,7 +725,6 @@ export interface RobotsSelect<T extends boolean = true> {
   offSeason?: T;
   game?: T;
   image?: T;
-  seasonPhoto?: T;
   cadImage?: T;
   events?:
     | T

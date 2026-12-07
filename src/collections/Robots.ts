@@ -38,7 +38,6 @@ export const Robots: CollectionConfig = {
         { name: 'result', type: 'text', localized: true, admin: { description: 'İsteğe bağlı sonuç, örn. Regional şampiyonu' } },
       ],
     },
-    { name: 'seasonPhoto', type: 'upload', relationTo: 'media', label: 'Ödüller sayfası fotoğrafı (sol görsel)', admin: { description: 'Ödüller sayfasında bu sezonun bölümünde, ödül listesinin solunda görünen fotoğraf. Kadrajı ayarlamak için görseli açıp odak noktasını (focal point) taşı.' } },
     {
       name: 'awards',
       type: 'array',

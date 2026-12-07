@@ -53,6 +53,7 @@ export const getPage = cache(async (slug: string, locale: Locale) => {
     intro: doc?.intro ?? undefined,
     body: doc?.body,
     seo: doc?.seo,
+    seasonPhotos: doc?.seasonPhotos ?? [],
     /** Section switch from the panel (Sayfalar → Bölümler): visible unless explicitly turned off. */
     show: (key: SectionKey) => doc?.sections?.[key] !== false,
   }

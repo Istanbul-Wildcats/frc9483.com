@@ -41,7 +41,7 @@ export const Pages: CollectionConfig = {
       type: 'group',
       label: 'Bölümler',
       admin: {
-        description: 'Bu sayfadaki bölümleri göster / gizle. Kapalı bölüm sitede hiç görünmez; içeriği silinmez. Ödüller sayfasındaki ödüller ve soldaki sezon fotoğrafları Robotlar > (robot) > "Ödüller sayfası fotoğrafı" ve "Awards" alanlarından düzenlenir.',
+        description: 'Bu sayfadaki bölümleri göster / gizle. Kapalı bölüm sitede hiç görünmez; içeriği silinmez. Ödül listesinin kendisi Robotlar > (robot) > Awards alanından düzenlenir.',
         condition: (data) => sectionToggles.some((s) => s.page === data?.slug),
       },
       fields: sectionToggles.map((s) => ({
@@ -51,6 +51,25 @@ export const Pages: CollectionConfig = {
         defaultValue: true,
         admin: { condition: (data: Record<string, unknown>) => data?.slug === s.page },
       })),
+    },
+    {
+      name: 'seasonPhotos',
+      type: 'array',
+      label: 'Sezon fotoğrafları',
+      labels: { singular: 'Sezon fotoğrafı', plural: 'Sezon fotoğrafları' },
+      admin: {
+        description: 'Ödüller sayfasında her sezonun solunda görünen fotoğraf. Yılı, Robotlar\'daki sezonla aynı yaz (örn. 2026). Kadrajı ayarlamak için görseli açıp odak noktasını taşı.',
+        condition: (data) => data?.slug === 'awards',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'season', type: 'number', required: true, label: 'Sezon (yıl)', admin: { width: '30%' } },
+            { name: 'image', type: 'upload', relationTo: 'media', required: true, label: 'Fotoğraf', admin: { width: '70%' } },
+          ],
+        },
+      ],
     },
     {
       name: 'seo',
