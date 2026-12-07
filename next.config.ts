@@ -7,6 +7,10 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // The browser keeps visited/prefetched static pages for 5 minutes by default, so an admin edit could
+  // stay invisible while navigating the site even though the server already serves the new page.
+  // 30 s is the smallest value Next allows for static pages.
+  experimental: { staleTimes: { static: 30 } },
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75],
