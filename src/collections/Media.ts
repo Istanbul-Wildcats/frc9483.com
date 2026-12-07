@@ -37,10 +37,15 @@ export const Media: CollectionConfig = {
         if ((operation !== 'create' && operation !== 'update') || !file) return args
         const choice = (args as { data?: { processing?: string } }).data?.processing as ProcessingMode | undefined
         const mode = choice && processingModes.includes(choice) ? choice : undefined
+        const t0 = Date.now()
+        const step = (msg: string) => req.payload.logger.info(`media upload ${file.name}: ${msg} (+${Date.now() - t0} ms)`)
+        step(`start, ${file.data.length}/${file.size} bytes, temp=${Boolean(file.tempFilePath)}, client=${Boolean(file.clientUploadContext)}`)
         const tooLarge = await exceedsMaxSide(file.tempFilePath ?? file.data, file.mimetype)
+        step(`tooLarge=${tooLarge} mode=${mode ?? 'none'}`)
         if (!mode && !tooLarge) return args
 
         let data = await readWholeUpload(file, req)
+        step(`read ${data.length} bytes`)
         let { name, mimetype } = file
         if (mode) {
           data = await processImage[mode](data)
@@ -49,6 +54,7 @@ export const Media: CollectionConfig = {
         }
         const capped = await capSize(data, mimetype)
         if (capped) data = capped
+        step(`processed -> ${data.length} bytes`)
         // A plain file (no client-upload reference) makes Payload store these bytes, not the browser's original.
         req.file = { name, data, mimetype, size: data.length }
         return args
