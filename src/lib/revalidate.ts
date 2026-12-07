@@ -11,7 +11,9 @@ export const revalidateSite = () => {
 }
 
 const hook = () => {
-  revalidateSite()
+  // revalidatePath kayıt isteğinin içinde çağrılınca isteği kilitliyor (dashboard "gönderiliyor"
+  // 'da takılıyor); yeni event-loop turuna atıp kayıt yanıtını bekletmiyoruz.
+  setTimeout(() => revalidateSite(), 0)
 }
 
 /** Any content change in the admin refreshes the site immediately; there is no timed refresh. */
