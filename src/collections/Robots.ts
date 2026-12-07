@@ -12,7 +12,6 @@ export const Robots: CollectionConfig = {
     { name: 'offSeason', type: 'checkbox', label: 'Sezon dışı', defaultValue: false, admin: { description: 'Sezon dışı (off-season) robotlar ana robot listesinde değil, ayrı "Sezon dışı robotlar" bölümünde görünür ve ana sayfada gösterilmez.' } },
     { name: 'game', type: 'text', admin: { description: 'Sezon oyunu, örn. Rebuilt' } },
     { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Robotun ürün fotoğrafı (ana sayfa, robot listesi ve robot sayfası).' } },
-    { name: 'seasonPhoto', type: 'upload', relationTo: 'media', label: 'Ödüller sayfası fotoğrafı', admin: { description: 'Ödüller sayfasında bu sezonun bölümünde görünen fotoğraf (robot ya da takım fotoğrafı).' } },
     { name: 'cadImage', type: 'upload', relationTo: 'media', admin: { description: 'Robotun CAD görseli; robot sayfasında ayrı bir bölümde görünür. Boşsa bölüm hiç gösterilmez.' } },
     {
       name: 'events',
@@ -39,6 +38,7 @@ export const Robots: CollectionConfig = {
         { name: 'result', type: 'text', localized: true, admin: { description: 'İsteğe bağlı sonuç, örn. Regional şampiyonu' } },
       ],
     },
+    { name: 'seasonPhoto', type: 'upload', relationTo: 'media', label: 'Ödüller sayfası fotoğrafı (sol görsel)', admin: { description: 'Ödüller sayfasında bu sezonun bölümünde, ödül listesinin solunda görünen fotoğraf. Kadrajı ayarlamak için görseli açıp odak noktasını (focal point) taşı.' } },
     {
       name: 'awards',
       type: 'array',

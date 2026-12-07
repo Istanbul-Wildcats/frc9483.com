@@ -41,7 +41,7 @@ export const Pages: CollectionConfig = {
       type: 'group',
       label: 'Bölümler',
       admin: {
-        description: 'Bu sayfadaki bölümleri göster / gizle. Kapalı bölüm sitede hiç görünmez; içeriği silinmez.',
+        description: 'Bu sayfadaki bölümleri göster / gizle. Kapalı bölüm sitede hiç görünmez; içeriği silinmez. Ödüller sayfasındaki ödüller ve soldaki sezon fotoğrafları Robotlar > (robot) > "Ödüller sayfası fotoğrafı" ve "Awards" alanlarından düzenlenir.',
         condition: (data) => sectionToggles.some((s) => s.page === data?.slug),
       },
       fields: sectionToggles.map((s) => ({
