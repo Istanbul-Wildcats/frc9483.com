@@ -1,6 +1,26 @@
-import type { CollectionConfig } from 'payload'
+import { readFile } from 'fs/promises'
+import { APIError, type CollectionConfig, type PayloadRequest } from 'payload'
 
-import { capSize, processImage, processingModes, type ProcessingMode } from '@/lib/image-processing'
+import { capSize, exceedsMaxSide, processImage, processingModes, type ProcessingMode } from '@/lib/image-processing'
+
+type UploadedFile = NonNullable<PayloadRequest['file']>
+
+/**
+ * The whole uploaded file. With Blob client uploads the browser sends the file straight to storage
+ * and the server gets only its first 1 MB (or a temp file), so the rest is read back from storage.
+ */
+async function readWholeUpload(file: UploadedFile, req: PayloadRequest): Promise<Buffer> {
+  if (file.tempFilePath) return readFile(file.tempFilePath)
+  if (!file.clientUploadContext || file.data.length >= file.size) return file.data
+  for (const handler of req.payload.collections.media.config.upload.handlers ?? []) {
+    const res = await handler(req, {
+      doc: null as never,
+      params: { clientUploadContext: file.clientUploadContext, collection: 'media', filename: file.name },
+    })
+    if (res?.status === 200) return Buffer.from(await res.arrayBuffer())
+  }
+  throw new APIError('Yüklenen dosya depodan okunamadı, tekrar dene.', 502)
+}
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -9,19 +29,28 @@ export const Media: CollectionConfig = {
   },
   hooks: {
     // Runs on the uploaded file before it is stored: converts it according to the "Otomatik dönüştürme" choice,
-    // then downscales anything larger than 2400px on its longest side (smaller files are left untouched).
+    // then downscales anything larger than 2400px on its longest side. Files that need neither are left alone,
+    // so ordinary uploads are not read back or re-encoded.
     beforeOperation: [
       async ({ args, operation, req }) => {
-        if ((operation !== 'create' && operation !== 'update') || !req.file?.data?.length) return args
-        let file = req.file
-        const mode = (args as { data?: { processing?: string } }).data?.processing as ProcessingMode | undefined
-        if (mode && processingModes.includes(mode)) {
-          const data = await processImage[mode](file.data)
-          file = { ...file, data, size: data.length, mimetype: 'image/png', name: file.name.replace(/\.[^.]+$/, '') + '.png' }
+        const file = req.file
+        if ((operation !== 'create' && operation !== 'update') || !file) return args
+        const choice = (args as { data?: { processing?: string } }).data?.processing as ProcessingMode | undefined
+        const mode = choice && processingModes.includes(choice) ? choice : undefined
+        const tooLarge = await exceedsMaxSide(file.tempFilePath ?? file.data, file.mimetype)
+        if (!mode && !tooLarge) return args
+
+        let data = await readWholeUpload(file, req)
+        let { name, mimetype } = file
+        if (mode) {
+          data = await processImage[mode](data)
+          mimetype = 'image/png'
+          name = name.replace(/\.[^.]+$/, '') + '.png'
         }
-        const capped = await capSize(file.data, file.mimetype)
-        if (capped) file = { ...file, data: capped, size: capped.length }
-        req.file = file
+        const capped = await capSize(data, mimetype)
+        if (capped) data = capped
+        // A plain file (no client-upload reference) makes Payload store these bytes, not the browser's original.
+        req.file = { name, data, mimetype, size: data.length }
         return args
       },
     ],

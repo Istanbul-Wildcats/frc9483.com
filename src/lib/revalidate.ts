@@ -10,11 +10,11 @@ export const revalidateSite = () => {
   }
 }
 
-const hook = () => {
-  // revalidatePath kayıt isteğinin içinde çağrılınca isteği kilitliyor (dashboard "gönderiliyor"
-  // 'da takılıyor); yeni event-loop turuna atıp kayıt yanıtını bekletmiyoruz.
-  setTimeout(() => revalidateSite(), 0)
-}
+// Called inside the save request on purpose: revalidatePath only queues the path, and Next applies the
+// queue when the request ends. Deferring it (setTimeout) could run after the request had ended and
+// the change would never reach the site. (Admin saves hanging was not caused by this: they kept timing
+// out after it was deferred.)
+const hook = () => revalidateSite()
 
 /** Any content change in the admin refreshes the site immediately; there is no timed refresh. */
 export const withRevalidation = <T extends CollectionConfig>(c: T): T => ({

@@ -81,6 +81,9 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL,
       // Supabase pooler: every serverless instance keeps only a few connections open
       max: process.env.VERCEL ? 3 : 10,
+      // pg waits forever for a free connection by default: a busy pool would make a save hang until Vercel
+      // kills it at 300 s with nothing in the logs. Fail after 15 s with a logged error instead.
+      connectionTimeoutMillis: 15_000,
     },
     // Schema changes ship as migrations (src/migrations) and run automatically in production.
     // After changing a collection/global: `pnpm payload migrate:create <name>`, commit the files.

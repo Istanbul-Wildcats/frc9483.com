@@ -36,6 +36,20 @@ export const processImage: Record<ProcessingMode, (input: Buffer) => Promise<Buf
 export const MAX_SIDE = 2400
 
 /**
+ * True when a JPEG/PNG/WebP is larger than MAX_SIDE. Reads only the image header, so a file path
+ * or just the first bytes of the file are enough; anything sharp cannot read counts as "no".
+ */
+export async function exceedsMaxSide(input: Buffer | string, mimetype: string): Promise<boolean> {
+  if (!/^image\/(jpeg|png|webp)$/.test(mimetype)) return false
+  try {
+    const { width = 0, height = 0 } = await sharp(input).metadata()
+    return Math.max(width, height) > MAX_SIDE
+  } catch {
+    return false
+  }
+}
+
+/**
  * Downscales oversized photos only. Smaller images come back untouched (null), so nothing is
  * re-encoded needlessly. Quality is kept high: JPEG 92 (4:4:4, mozjpeg), WebP 92, PNG lossless;
  * the colour profile is preserved (phone photos are often Display P3) and EXIF rotation is applied.
