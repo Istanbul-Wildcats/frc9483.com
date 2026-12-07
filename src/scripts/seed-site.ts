@@ -81,8 +81,6 @@ const run = async () => {
   const payload = await getPayload({ config })
   const files: Record<string, [string, string, string]> = {
     mark: ['logo-mark.png', 'Takım 9483 logosu', 'Team 9483 logo'],
-    iconWhite: ['icon-white.png', 'Takım 9483 simgesi', 'Team 9483 icon'],
-    iconBlack: ['icon-black.png', 'Takım 9483 simgesi', 'Team 9483 icon'],
     hero: ['hero-lifting-robot.jpg', 'Takım robotu havaya kaldırıyor', 'Team lifting the robot'],
     enigma: ['enigma.jpg', 'Enigma robotu', 'Enigma robot'],
     tidehunter: ['tidehunter.jpg', 'Tidehunter robotu', 'Tidehunter robot'],
@@ -369,8 +367,6 @@ const run = async () => {
       ? 'Overcharge (9483), İstanbul merkezli FIRST Robotics Competition takımı.'
       : 'Overcharge (9483) is a FIRST Robotics Competition team based in Istanbul.',
     ogImage: team,
-    favicon: img.iconWhite,
-    faviconLight: img.iconBlack,
     footerTitle: 'OVERCHARGE',
     footerSubtitle: '#9483 · İstanbul',
     email: 'hello@frc9483.com',

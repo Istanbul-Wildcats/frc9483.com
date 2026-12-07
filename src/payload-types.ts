@@ -888,14 +888,6 @@ export interface SiteSetting {
    */
   ogImage?: (number | null) | Media;
   /**
-   * Koyu temada görünen ikon: şeffaf PNG, beyaz logo, kare.
-   */
-  favicon?: (number | null) | Media;
-  /**
-   * Açık temada görünen ikon: şeffaf PNG, siyah logo, kare.
-   */
-  faviconLight?: (number | null) | Media;
-  /**
    * Alt bilgideki büyük yazı.
    */
   footerTitle?: string | null;
@@ -1344,8 +1336,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   siteName?: T;
   description?: T;
   ogImage?: T;
-  favicon?: T;
-  faviconLight?: T;
   footerTitle?: T;
   footerSubtitle?: T;
   teamName?: T;

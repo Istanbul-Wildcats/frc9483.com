@@ -6,6 +6,7 @@ import * as migration_20261122_155900_add_chief_delphi from './20261122_155900_a
 import * as migration_20261122_161200_backfill_drift from './20261122_161200_backfill_drift';
 import * as migration_20261122_230000_panel_controls from './20261122_230000_panel_controls';
 import * as migration_20261122_233000_robots_title from './20261122_233000_robots_title';
+import * as migration_20261207_110000_drop_cms_favicon from './20261207_110000_drop_cms_favicon';
 
 export const migrations = [
   {
@@ -47,5 +48,10 @@ export const migrations = [
     up: migration_20261122_233000_robots_title.up,
     down: migration_20261122_233000_robots_title.down,
     name: '20261122_233000_robots_title'
+  },
+  {
+    up: migration_20261207_110000_drop_cms_favicon.up,
+    down: migration_20261207_110000_drop_cms_favicon.down,
+    name: '20261207_110000_drop_cms_favicon'
   },
 ];

@@ -21,8 +21,6 @@ export const SiteSettings: GlobalConfig = {
       admin: { description: 'Varsayılan site açıklaması (SEO).' },
     },
     { name: 'ogImage', type: 'upload', relationTo: 'media', admin: { description: 'Varsayılan paylaşım görseli (1200×630).' } },
-    { name: 'favicon', type: 'upload', relationTo: 'media', label: 'Favicon (koyu tema)', admin: { description: 'Koyu temada görünen ikon: şeffaf PNG, beyaz logo, kare.' } },
-    { name: 'faviconLight', type: 'upload', relationTo: 'media', label: 'Favicon (açık tema)', admin: { description: 'Açık temada görünen ikon: şeffaf PNG, siyah logo, kare.' } },
     { name: 'footerTitle', type: 'text', defaultValue: 'OVERCHARGE', admin: { description: 'Alt bilgideki büyük yazı.' } },
     { name: 'footerSubtitle', type: 'text', defaultValue: '#9483 · İstanbul' },
     {
