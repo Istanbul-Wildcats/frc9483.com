@@ -6,8 +6,9 @@ import { capSize, exceedsMaxSide, processImage, processingModes, type Processing
 type UploadedFile = NonNullable<PayloadRequest['file']>
 
 /**
- * The whole uploaded file. With Blob client uploads the browser sends the file straight to storage
- * and the server gets only its first 1 MB (or a temp file), so the rest is read back from storage.
+ * The whole uploaded file. With Blob client uploads the browser sends the file straight to storage and
+ * Payload hands the server a temp file of it (see `mimeTypes` below); other cases fall back to the buffer
+ * or to reading the object back from storage.
  */
 async function readWholeUpload(file: UploadedFile, req: PayloadRequest): Promise<Buffer> {
   if (file.tempFilePath) return readFile(file.tempFilePath)
@@ -37,15 +38,11 @@ export const Media: CollectionConfig = {
         if ((operation !== 'create' && operation !== 'update') || !file) return args
         const choice = (args as { data?: { processing?: string } }).data?.processing as ProcessingMode | undefined
         const mode = choice && processingModes.includes(choice) ? choice : undefined
-        const t0 = Date.now()
-        const step = (msg: string) => req.payload.logger.info(`media upload ${file.name}: ${msg} (+${Date.now() - t0} ms)`)
-        step(`start, ${file.data.length}/${file.size} bytes, temp=${Boolean(file.tempFilePath)}, client=${Boolean(file.clientUploadContext)}`)
         const tooLarge = await exceedsMaxSide(file.tempFilePath ?? file.data, file.mimetype)
-        step(`tooLarge=${tooLarge} mode=${mode ?? 'none'}`)
         if (!mode && !tooLarge) return args
 
+        const t0 = Date.now()
         let data = await readWholeUpload(file, req)
-        step(`read ${data.length} bytes`)
         let { name, mimetype } = file
         if (mode) {
           data = await processImage[mode](data)
@@ -54,7 +51,7 @@ export const Media: CollectionConfig = {
         }
         const capped = await capSize(data, mimetype)
         if (capped) data = capped
-        step(`processed -> ${data.length} bytes`)
+        req.payload.logger.info(`media upload ${file.name}: ${mode ?? 'resize'} ${file.size} -> ${data.length} bytes in ${Date.now() - t0} ms`)
         // A plain file (no client-upload reference) makes Payload store these bytes, not the browser's original.
         req.file = { name, data, mimetype, size: data.length }
         return args
@@ -84,5 +81,10 @@ export const Media: CollectionConfig = {
       },
     },
   ],
-  upload: true,
+  upload: {
+    // Besides limiting uploads to images, an allow-list makes Payload read a browser-to-Blob upload in full.
+    // Without it Payload reads only the first 1 MB and cancels the rest of the download; inside Next that
+    // cancel never finishes (Next tees fetch responses), so every image over 1 MB hung until the 300 s timeout.
+    mimeTypes: ['image/*'],
+  },
 }
