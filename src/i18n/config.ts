@@ -29,6 +29,7 @@ export const uiDefaults = {
     joinClosed: 'Başvurular şu anda kapalı. Soruların için bize yazabilirsin.', formHint: "Google Forms'ta açılır · yeni sekme", orderNote: 'Sipariş ve duyurular için bize ulaş.', buildThread: 'Chief Delphi build thread',
     awardsNote: "Ödül adları FIRST'un resmi adlarıdır: Woodie Flowers — mentorluk, Innovation in Control — kontrol mühendisliği, Leadership — takım liderliği.",
     sponsorStats: "Overcharge'in rakamları", cadView: 'CAD görseli', offSeasonRobots: 'Off Season Robotları',
+    playoffs: 'Playoff maçları', won: 'Kazandı', lost: 'Kaybetti',
   },
   en: {
     join: 'Join the team', joinTeam: 'Join the team', apply: 'Apply', robotsTitle: 'Robots',
@@ -44,6 +45,7 @@ export const uiDefaults = {
     joinClosed: 'Applications are currently closed. Write to us with any questions.', formHint: 'Google Forms · opens in a new tab', orderNote: 'For orders and announcements, contact us.', buildThread: 'Chief Delphi build thread',
     awardsNote: "Award names are FIRST's official names: Woodie Flowers — mentoring, Innovation in Control — controls engineering, Leadership — team leadership.",
     sponsorStats: "Overcharge's numbers", cadView: 'CAD render', offSeasonRobots: 'Off Season Robots',
+    playoffs: 'Playoff matches', won: 'Won', lost: 'Lost',
   },
 } as const satisfies Record<Locale, Record<string, string>>
 

@@ -1,10 +1,15 @@
 import type { Robot } from '@/payload-types'
 
-type Labels = { title: string; event: string; rank: string; record: string; total: string; of: string }
+type Labels = { title: string; event: string; rank: string; record: string; total: string; of: string; playoffs: string; won: string; lost: string }
+
+type Events = NonNullable<Robot['events']>
+
+/** Any event with numbers (rank or record) or playoff matches; an empty table stays hidden. */
+export const hasStats = (events: Events) => events.some((e) => e.rank != null || e.wins || e.losses || e.ties || e.playoffs?.length)
 
 /** Season results: one row per event (rank in field, W-L-T), plus the season total. */
-export function SeasonTable({ events, labels }: { events: NonNullable<Robot['events']>; labels: Labels }) {
-  if (!events.some((e) => e.rank != null || e.wins || e.losses || e.ties)) return null
+export function SeasonTable({ events, labels }: { events: Events; labels: Labels }) {
+  if (!hasStats(events)) return null
   const sum = (k: 'wins' | 'losses' | 'ties') => events.reduce((n, e) => n + (e[k] ?? 0), 0)
   const rec = (w: number, l: number, t: number) => `${w}-${l}-${t}`
   return (
@@ -28,6 +33,7 @@ export function SeasonTable({ events, labels }: { events: NonNullable<Robot['eve
             <th scope="row" className="py-5 pr-4 text-left font-normal">
               <span className="block text-[clamp(20px,2vw,26px)] leading-tight">{e.event}</span>
               {e.result && <span className="mono mt-1.5 block text-white">{e.result}</span>}
+              {e.playoffs?.length ? <Playoffs matches={e.playoffs} labels={labels} /> : null}
             </th>
             <td className="whitespace-nowrap px-4 py-5 text-[clamp(20px,2vw,26px)] tabular-nums leading-tight">
               {e.rank ?? '-'}
@@ -52,6 +58,31 @@ export function SeasonTable({ events, labels }: { events: NonNullable<Robot['eve
       )}
       </table>
       </div>
+    </div>
+  )
+}
+
+/** Playoff matches of one event, one quiet line each: round, opposing alliance, score and outcome. */
+function Playoffs({ matches, labels }: { matches: NonNullable<Events[number]['playoffs']>; labels: Labels }) {
+  return (
+    <div className="mono mt-3">
+      <span className="block text-soft">{labels.playoffs}</span>
+      <ul className="mt-1 space-y-1">
+        {matches.map((m) => {
+          const won = m.scoreUs > m.scoreThem
+          return (
+            // two tracks: a long line-up wraps inside its own column and the score stays on the right
+            <li key={m.id} className="grid grid-cols-[1fr_auto] gap-x-6">
+              <span>
+                {m.round} <span className="text-soft">{m.opponents}</span>
+              </span>
+              <span className="whitespace-nowrap tabular-nums">
+                <span className={won ? 'text-white' : ''}>{m.scoreUs}-{m.scoreThem}</span> {won ? labels.won : labels.lost}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
     </div>
   )
 }

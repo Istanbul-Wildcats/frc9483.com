@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { AwardBanners } from '@/components/site/AwardBanners'
 import { Pic } from '@/components/site/Pic'
-import { SeasonTable } from '@/components/site/SeasonTable'
+import { SeasonTable, hasStats } from '@/components/site/SeasonTable'
 import { VideoStrip } from '@/components/site/VideoStrip'
 import { isLocale, locales } from '@/i18n/config'
 import { getT, list } from '@/lib/payload'
@@ -56,7 +56,7 @@ export default async function RobotPage({ params }: { params: Promise<{ locale: 
     return id ? [{ id, url: v.url, title: v.title }] : []
   })
   // empty sections stay hidden until the team fills stats/awards from the panel
-  const hasStats = (r.events ?? []).some((e) => e.rank != null || e.wins || e.losses || e.ties)
+  const hasNumbers = hasStats(r.events ?? [])
   const hasAwards = (r.awards?.length ?? 0) > 0
   return (
     <>
@@ -74,10 +74,10 @@ export default async function RobotPage({ params }: { params: Promise<{ locale: 
           <div className="zoom stage h-[370px] md:h-[680px]"><Pic media={r.cadImage} contain sizes="100vw" /></div>
         </section>
       )}
-      {(hasStats || hasAwards || r.epaRank) && (
+      {(hasNumbers || hasAwards || r.epaRank) && (
         <section className="wrap sec grid grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] items-start gap-16">
           <div>
-            <SeasonTable events={r.events ?? []} labels={{ title: d.seasonSummary, event: d.tableEvent, rank: d.tableRank, record: d.tableRecord, total: d.tableTotal, of: d.tableOf }} />
+            <SeasonTable events={r.events ?? []} labels={{ title: d.seasonSummary, event: d.tableEvent, rank: d.tableRank, record: d.tableRecord, total: d.tableTotal, of: d.tableOf, playoffs: d.playoffs, won: d.won, lost: d.lost }} />
             {r.epaRank && <div className="row md:grid-cols-[150px_1fr]"><span className="mono">EPA</span><span className="text-[clamp(20px,2vw,26px)]">{r.epaRank}</span></div>}
             <AwardBanners awards={r.awards ?? []} season={r.season} className="mt-10" />
           </div>

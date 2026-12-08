@@ -36,6 +36,23 @@ export const Robots: CollectionConfig = {
           ],
         },
         { name: 'result', type: 'text', localized: true, admin: { description: 'İsteğe bağlı sonuç, örn. Regional şampiyonu' } },
+        {
+          name: 'playoffs',
+          type: 'array',
+          labels: { singular: 'Playoff maçı', plural: 'Playoff maçları' },
+          admin: { description: 'Etkinliğin altında, sezon tablosunda gösterilir. Kazanç/kayıp skordan otomatik hesaplanır.' },
+          fields: [
+            { name: 'round', type: 'text', required: true, localized: true, admin: { description: 'Örn. Yarı final' } },
+            { name: 'opponents', type: 'text', required: true, admin: { description: 'Rakip ittifakın takımları, örn. 11000 · 11036 · 6064' } },
+            {
+              type: 'row',
+              fields: [
+                { name: 'scoreUs', type: 'number', required: true, min: 0, label: 'Bizim skor' },
+                { name: 'scoreThem', type: 'number', required: true, min: 0, label: 'Rakip skor' },
+              ],
+            },
+          ],
+        },
       ],
     },
     {
