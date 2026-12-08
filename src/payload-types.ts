@@ -237,7 +237,7 @@ export interface Page {
     [k: string]: unknown;
   } | null;
   /**
-   * Bu sayfadaki bölümleri göster / gizle. Kapalı bölüm sitede hiç görünmez; içeriği silinmez.
+   * Bu sayfadaki bölümleri göster / gizle. Kapalı bölüm sitede hiç görünmez; içeriği silinmez. Ödül listesinin kendisi Robotlar > (robot) > Awards alanından düzenlenir.
    */
   sections?: {
     homeRobots?: boolean | null;
@@ -256,7 +256,7 @@ export interface Page {
     contactSocials?: boolean | null;
   };
   /**
-   * Ödüller sayfasında her sezonun solunda görünen fotoğraf.
+   * Ödüller sayfasında her sezonun solunda görünen fotoğraf. Yılı, Robotlar'daki sezonla aynı yaz (örn. 2026). Kadrajı ayarlamak için görseli açıp odak noktasını taşı.
    */
   seasonPhotos?:
     | {
@@ -335,6 +335,24 @@ export interface Robot {
          * İsteğe bağlı sonuç, örn. Regional şampiyonu
          */
         result?: string | null;
+        /**
+         * Etkinliğin altında, sezon tablosunda gösterilir. Kazanç/kayıp skordan otomatik hesaplanır.
+         */
+        playoffs?:
+          | {
+              /**
+               * Örn. Yarı final
+               */
+              round: string;
+              /**
+               * Rakip ittifakın takımları, örn. 11000 · 11036 · 6064
+               */
+              opponents: string;
+              scoreUs: number;
+              scoreThem: number;
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -372,10 +390,10 @@ export interface Robot {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Sezon robotlarında The Blue Alliance, Statbotics ve FIRST Events adresleri boşsa sezon adresi otomatik kullanılır. Off-season robotlarda hepsi isteğe bağlıdır: yalnızca doldurduklarını gösterir.
+   */
   links?: {
-    /**
-     * Boşsa sezon adresi otomatik kullanılır.
-     */
     tba?: string | null;
     youtube?: string | null;
     statbotics?: string | null;
@@ -411,6 +429,9 @@ export interface Sponsor {
    * Beyaz/şeffaf logo. Yoksa marka adı yazı olarak gösterilir.
    */
   logo?: (number | null) | Media;
+  /**
+   * Sponsorun sitesi (örn. https://axa.com.tr). Doluysa logo bu adrese bağlanır; boşsa logo bağlantısız görünür.
+   */
   url?: string | null;
   status: 'active' | 'past';
   order?: number | null;
@@ -423,6 +444,9 @@ export interface Sponsor {
  */
 export interface Post {
   id: number;
+  /**
+   * Dil sekmesine göre ayrı yazılır: önce Türkçeyi, sonra sağ üstten English sekmesine geçip çeviriyi gir. English boş kalırsa sitenin İngilizce sayfasında Türkçe metin gösterilir.
+   */
   title: string;
   /**
    * Boş bırakılırsa başlıktan otomatik üretilir (adres: /tr/blog/<slug>).
@@ -437,6 +461,9 @@ export interface Post {
    * Paylaşım önizlemesinde görünen görsel de budur.
    */
   cover?: (number | null) | Media;
+  /**
+   * Her dil ayrı yazılır (English sekmesi). Çeviri otomatik yapılmaz; boşsa Türkçe metin gösterilir.
+   */
   content?: {
     root: {
       type: string;
@@ -736,6 +763,15 @@ export interface RobotsSelect<T extends boolean = true> {
         losses?: T;
         ties?: T;
         result?: T;
+        playoffs?:
+          | T
+          | {
+              round?: T;
+              opponents?: T;
+              scoreUs?: T;
+              scoreThem?: T;
+              id?: T;
+            };
         id?: T;
       };
   awards?:
@@ -1215,6 +1251,18 @@ export interface UiText {
    * Varsayılan: Off Season Robotları
    */
   offSeasonRobots?: string | null;
+  /**
+   * Varsayılan: Playoff maçları
+   */
+  playoffs?: string | null;
+  /**
+   * Varsayılan: Kazandı
+   */
+  won?: string | null;
+  /**
+   * Varsayılan: Kaybetti
+   */
+  lost?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1445,6 +1493,9 @@ export interface UiTextSelect<T extends boolean = true> {
   sponsorStats?: T;
   cadView?: T;
   offSeasonRobots?: T;
+  playoffs?: T;
+  won?: T;
+  lost?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
