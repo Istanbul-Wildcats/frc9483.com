@@ -26,9 +26,9 @@ export function snippet(text: string, max = 155) {
 }
 
 /**
- * A4 SPEED only has basic Latin glyphs (no ç ğ ı ö ş ü İ). Headings that fit entirely get the wordmark face;
- * anything else keeps Anta, so a Turkish heading never mixes two typefaces letter by letter.
+ * A4 SPEED has basic Latin plus the Turkish letters (real glyphs, added by scripts/a4speed-turkish.py). Headings that
+ * fit entirely get the wordmark face; anything else keeps Anta, so a heading never mixes two typefaces letter by letter.
  */
-export const wordmarkFits = (t: unknown): t is string => typeof t === 'string' && /^[\x20-\x7E]+$/.test(t)
+export const wordmarkFits = (t: unknown): t is string => typeof t === 'string' && /^[\x20-\x7EÇĞİÖŞÜÂÎÛçğıöşüâîû]+$/.test(t)
 export const wordmarkClass = (t: unknown) => (wordmarkFits(t) ? 'wordmark' : '')
 
