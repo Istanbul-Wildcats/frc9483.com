@@ -10,6 +10,9 @@ from copy import deepcopy
 from pathlib import Path
 
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+from fontTools.pens.areaPen import AreaPen
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
@@ -26,21 +29,47 @@ glyf, hmtx = font['glyf'], font['hmtx']
 
 
 def shapes(mark: str, k: float):
-    """Contours of a mark in upright units centred on x=0, bottom at y=0 (k scales it for small caps)."""
+    """Contours of a mark in upright units centred on x=0, bottom at y=0, as (x, y, corner radius) points."""
     w, h = 172 * k, 124 * k
-    dot = lambda cx: [(cx - w / 2, h), (cx + w / 2, h), (cx + w / 2, 0), (cx - w / 2, 0)]
+    dot = lambda cx: [(cx - w / 2, h, 0), (cx + w / 2, h, 0), (cx + w / 2, 0, 0), (cx - w / 2, 0, 0)]
     if mark == 'dot':
         return [dot(0)]
     if mark == 'dia':
         g = 96 * k
         return [dot(-(w + g) / 2), dot((w + g) / 2)]
     if mark == 'brv':
-        o, a, b, c = 190 * k, 92 * k, 64 * k, 34 * k  # half width, arm, bowl thickness, corner
-        return [[(-o, h), (-o + a, h), (-o + a, b), (o - a, b), (o - a, h), (o, h), (o, c), (o - c, 0), (-o + c, 0), (-o, c)]]
+        # a small U in the font's own build: straight arms, rounded outer corners, flat bowl
+        o, a, b, r, ri = 196 * k, 86 * k, 66 * k, 58 * k, 16 * k
+        return [[(-o, h, 0), (-o + a, h, 0), (-o + a, b, ri), (o - a, b, ri), (o - a, h, 0), (o, h, 0), (o, 0, r), (-o, 0, r)]]
     if mark == 'crc':
         o, a, t = 205 * k, 112 * k, 64 * k  # half width, stroke, apex width
-        return [[(-o, 0), (-t, h), (t, h), (o, 0), (o - a, 0), (0, h - 74 * k), (-o + a, 0)]]
+        return [[(-o, 0, 0), (-t, h, 0), (t, h, 0), (o, 0, 0), (o - a, 0, 0), (0, h - 74 * k, 0), (-o + a, 0, 0)]]
     raise ValueError(mark)
+
+
+def draw_rounded(pen, pts):
+    """Closed polygon whose corners with a radius become quadratic curves (the font's own corner style)."""
+    n = len(pts)
+    def toward(a, b, d):
+        (ax, ay), (bx, by) = a, b
+        ln = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5
+        return (ax + (bx - ax) * d / ln, ay + (by - ay) * d / ln)
+    for i, (x, y, r) in enumerate(pts):
+        prev, nxt = pts[i - 1][:2], pts[(i + 1) % n][:2]
+        start = toward((x, y), prev, r) if r else (x, y)
+        if i == 0:
+            pen.moveTo(start)
+        else:
+            pen.lineTo(start)
+        if r:
+            pen.qCurveTo((x, y), toward((x, y), nxt, r))
+    pen.closePath()
+
+
+def area(drawable):
+    p = AreaPen()
+    drawable(p)
+    return p.value
 
 
 def compose(name: str, base: str, mark: str):
@@ -48,21 +77,24 @@ def compose(name: str, base: str, mark: str):
     top = XH if base[0].islower() else CAP
     k = 1 if top == CAP else 0.86
     cx0 = (g.xMin + g.xMax - SLANT * top) / 2  # centre of the slanted letter at the baseline
-    pen = TTGlyphPen(gs)
-    gs[base].draw(pen)
+    marks = RecordingPen()
     if mark == 'ced':
         # the font's comma, its head tucked into the letter's bottom stroke
-        y = 30 * k
-        dx = cx0 + SLANT * y - (135 + 349) / 2 * k
-        gs['comma'].draw(TransformPen(pen, (k, 0, 0, k, dx, y - 153 * k)))
+        c, y = 0.8 * k, 30 * k  # lighter than the comma, like a cedilla next to its letter
+        dx = cx0 + SLANT * y - (135 + 349) / 2 * c
+        gs['comma'].draw(TransformPen(marks, (c, 0, 0, c, dx, y - 153 * c)))
     else:
         bottom = top + (64 if k == 1 else 56)
         for c in shapes(mark, k):
-            pts = [(cx0 + u + SLANT * (v + bottom), v + bottom) for u, v in c]
-            pen.moveTo(pts[0])
-            for p in pts[1:]:
-                pen.lineTo(p)
-            pen.closePath()
+            draw_rounded(marks, [(cx0 + u + SLANT * (v + bottom), v + bottom, r) for u, v, r in c])
+    pen = TTGlyphPen(gs)
+    gs[base].draw(pen)
+    # the font's letters wind one way and its punctuation the other: marks must wind like their letter,
+    # or overlaps cancel out and synthetic bold eats them
+    if (area(marks.replay) > 0) != (area(gs[base].draw) > 0):
+        marks.replay(ReverseContourPen(pen))
+    else:
+        marks.replay(pen)
     glyf[name] = pen.glyph()
     glyf[name].recalcBounds(glyf)
     hmtx[name] = (hmtx[base][0], glyf[name].xMin)
