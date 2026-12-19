@@ -10,6 +10,7 @@ import * as migration_20261207_110000_drop_cms_favicon from './20261207_110000_d
 import * as migration_20261207_140000_awards_season_photos from './20261207_140000_awards_season_photos';
 import * as migration_20261208_233000_event_playoffs from './20261208_233000_event_playoffs';
 import * as migration_20261209_220000_sponsors_labels from './20261209_220000_sponsors_labels';
+import * as migration_20261219_120000_resources_match13 from './20261219_120000_resources_match13';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261209_220000_sponsors_labels.up,
     down: migration_20261209_220000_sponsors_labels.down,
     name: '20261209_220000_sponsors_labels'
+  },
+  {
+    up: migration_20261219_120000_resources_match13.up,
+    down: migration_20261219_120000_resources_match13.down,
+    name: '20261219_120000_resources_match13'
   },
 ];
