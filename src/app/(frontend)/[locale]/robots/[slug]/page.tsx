@@ -42,7 +42,7 @@ export default async function RobotPage({ params }: { params: Promise<{ locale: 
   const season = [
     { name: 'The Blue Alliance', url: r.links?.tba || auto(`https://www.thebluealliance.com/team/9483/${r.season}`) },
     { name: 'Statbotics', url: r.links?.statbotics || auto(`https://www.statbotics.io/team/9483/${r.season}`) },
-    { name: 'Match13', url: auto(`https://www.match13.com/team/9483`) },
+    { name: 'Match13', url: auto(`https://www.match13.com/team/9483?year=${r.season}`) },
     { name: 'FIRST Events', url: r.links?.firstEvents || auto(`https://frc-events.firstinspires.org/${r.season}/team/9483`) },
   ].flatMap((x) => (x.url ? [{ name: x.name, url: x.url }] : []))
   const sources: { name: string; url: string; note?: string }[] = [
