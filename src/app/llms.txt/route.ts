@@ -1,5 +1,5 @@
 import { locales, type Locale } from '@/i18n/config'
-import { global, hasPosts, list } from '@/lib/payload'
+import { closedPaths, global, list } from '@/lib/payload'
 import { SITE_URL } from '@/lib/seo'
 
 // Static so crawlers (and Lighthouse) get an instant answer; refreshed hourly because the admin's revalidatePath
@@ -16,17 +16,17 @@ const link = (title: string, path: string, note?: string | null) =>
   `- [${title}](${SITE_URL}${path})${note ? `: ${note.replace(/\s+/g, ' ').trim()}` : ''}`
 
 async function section(locale: Locale) {
-  const [nav, robots, posts, blogOpen] = await Promise.all([
+  const [nav, robots, posts, closed] = await Promise.all([
     global('navigation', locale),
     list('robots', locale, { sort: '-season' }),
     list('posts', locale, { sort: '-date', limit: 20 }),
-    hasPosts(),
+    closedPaths(),
   ])
   const t = labels[locale]
   const lines = [
     `## ${t.pages} (${locale})`,
     link(t.home, `/${locale}`),
-    ...(nav.links ?? []).filter((l) => blogOpen || l.href !== '/blog').map((l) => link(l.label, `/${locale}${l.href}`)),
+    ...(nav.links ?? []).filter((l) => !closed.has(l.href)).map((l) => link(l.label, `/${locale}${l.href}`)),
     `\n## ${t.robots} (${locale})`,
     ...robots.map((r) => link(`${r.name} (${r.season})`, `/${locale}/robots/${r.slug}`, r.game)),
   ]

@@ -62,11 +62,12 @@ export const getPage = cache(async (slug: string, locale: Locale) => {
 export const mediaUrl = (m: number | Media | null | undefined) =>
   m && typeof m === 'object' ? (m.url ?? undefined) : undefined
 
-/** The blog is "open" only while at least one post is published. */
-export const hasPosts = cache(async () => {
-  const { totalDocs } = await (await payload()).count({
-    collection: 'posts',
-    where: { _status: { equals: 'published' } },
-  })
-  return totalDocs > 0
+/** Menu paths of sections with nothing to show yet: the blog until a post is published, the shop until a product exists. */
+export const closedPaths = cache(async () => {
+  const p = await payload()
+  const [posts, products] = await Promise.all([
+    p.count({ collection: 'posts', where: { _status: { equals: 'published' } } }),
+    p.count({ collection: 'products' }),
+  ])
+  return new Set([...(posts.totalDocs ? [] : ['/blog']), ...(products.totalDocs ? [] : ['/shop'])])
 })
