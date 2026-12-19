@@ -22,6 +22,7 @@ import { Home } from './globals/Home'
 import { Navigation } from './globals/Navigation'
 import { Resources } from './globals/Resources'
 import { withGlobalRevalidation, withRevalidation } from './lib/revalidate'
+import { siteConfigEndpoints } from './lib/site-config-endpoints'
 import { SiteSettings } from './globals/SiteSettings'
 import { UiText } from './globals/UiText'
 
@@ -42,7 +43,9 @@ export default buildConfig({
     importMap: {
       baseDir: dirname,
     },
+    components: { beforeDashboard: ['/components/admin/SiteConfigPanel#SiteConfigPanel'] },
   },
+  endpoints: siteConfigEndpoints,
   collections: [
     Users,
     ...[Media, Pages, Robots, Sponsors, Posts, Products, GalleryImages].map(withRevalidation),

@@ -1,11 +1,11 @@
 import Link from 'next/link'
 
 import type { Locale } from '@/i18n/config'
-import { getT, global, hasPosts } from '@/lib/payload'
+import { closedPaths, getT, global } from '@/lib/payload'
 import { wordmarkFits } from '@/lib/text'
 
 export async function SiteFooter({ locale }: { locale: Locale }) {
-  const [s, nav, blogOpen] = await Promise.all([global('site-settings', locale), global('navigation', locale), hasPosts()])
+  const [s, nav, closed] = await Promise.all([global('site-settings', locale), global('navigation', locale), closedPaths()])
   const d = await getT(locale)
   return (
     <footer className="rule pt-20 pb-10">
@@ -17,7 +17,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
         <div className="grid gap-10 sm:grid-cols-2">
           <div className="flex flex-col gap-3.5">
             <span className="mono">{d.team}</span>
-            {nav.links?.filter((l) => blogOpen || l.href !== '/blog').map((l) => (
+            {nav.links?.filter((l) => !closed.has(l.href)).map((l) => (
               <Link key={l.id} href={`/${locale}${l.href}`} className="link-u self-start pb-0.5 text-soft hover:text-white">{l.label}</Link>
             ))}
           </div>

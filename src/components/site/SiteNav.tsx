@@ -2,14 +2,14 @@ import Link from 'next/link'
 
 import { buttonVariants } from '@/components/ui/button'
 import type { Locale } from '@/i18n/config'
-import { getT, global, hasPosts } from '@/lib/payload'
+import { closedPaths, getT, global } from '@/lib/payload'
 
 import { LocaleSwitch } from './LocaleSwitch'
 import { MobileMenu } from './MobileMenu'
 
 export async function SiteNav({ locale }: { locale: Locale }) {
-  const [nav, d, blogOpen] = await Promise.all([global('navigation', locale), getT(locale), hasPosts()])
-  const links = (nav.links ?? []).filter((l) => blogOpen || l.href !== '/blog').map((l) => ({ id: l.id, label: l.label, href: `/${locale}${l.href}` }))
+  const [nav, d, closed] = await Promise.all([global('navigation', locale), getT(locale), closedPaths()])
+  const links = (nav.links ?? []).filter((l) => !closed.has(l.href)).map((l) => ({ id: l.id, label: l.label, href: `/${locale}${l.href}` }))
   const join = (
     <Link href={`/${locale}/join`} className={buttonVariants({ size: 'sm' })}>
       {d.join}

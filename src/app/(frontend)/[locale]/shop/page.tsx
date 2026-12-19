@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
 import { PageHeading } from '@/components/site/PageHeading'
 import { Pic } from '@/components/site/Pic'
@@ -15,17 +16,12 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
   const { locale: l } = await params
   if (!isLocale(l)) return null
   const [d, pg, items] = await Promise.all([getT(l), getPage('shop', l), list('products', l, { sort: '-createdAt' })])
+  if (items.length === 0) notFound()
   return (
     <>
       <PageHeading>{pg.heading}</PageHeading>
       <section className="wrap flex flex-col items-start gap-8 pb-36">
-        {items.length === 0 ? (
-          <>
-            <p className="h2 max-w-[720px] text-soft">{d.noProducts}</p>
-            {/* the shop has no order mechanism yet: give the visitor the one path that exists */}
-            <Link href={`/${l}/contact`} className="mono underline decoration-line-strong underline-offset-4 hover:text-white">{d.orderNote}</Link>
-          </>
-        ) : (
+        {/* no products = the shop is closed (like the blog without posts) */}
           // one square card per product, fixed width: a single product never stretches into a bar. w-full: the section is flex-col items-start, so without it the grid shrinks to one column
           <ul className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(240px,100%),300px))] gap-6 md:gap-8">
             {items.map((p) => (
@@ -43,10 +39,8 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
               </li>
             ))}
           </ul>
-        )}
-        {items.length > 0 && (
-          <Link href={`/${l}/contact`} className="mono underline decoration-line-strong underline-offset-4 hover:text-white">{d.orderNote}</Link>
-        )}
+
+        <Link href={`/${l}/contact`} className="mono underline decoration-line-strong underline-offset-4 hover:text-white">{d.orderNote}</Link>
       </section>
     </>
   )
