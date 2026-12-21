@@ -15,17 +15,18 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
           <span className="mono text-sm">{s.footerSubtitle}</span>
         </div>
         <div className="grid gap-10 sm:grid-cols-2">
-          <div className="flex flex-col gap-3.5">
-            <span className="mono">{d.team}</span>
+          <div className="flex flex-col">
+            <span className="mono mb-2">{d.team}</span>
             {nav.links?.filter((l) => !closed.has(l.href)).map((l) => (
-              <Link key={l.id} href={`/${locale}${l.href}`} className="link-u self-start pb-0.5 text-soft hover:text-white">{l.label}</Link>
+              <Link key={l.id} href={`/${locale}${l.href}`} className="group inline-flex min-h-11 items-center self-start text-soft hover:text-white"><span className="link-u pb-0.5">{l.label}</span></Link>
             ))}
+            {!nav.links?.some((l) => l.href === '/join') && <Link href={`/${locale}/join`} className="group inline-flex min-h-11 items-center self-start text-soft hover:text-white"><span className="link-u pb-0.5">{d.join}</span></Link>}
           </div>
-          <div className="flex flex-col gap-3.5">
-            <span className="mono">{d.contact}</span>
-            {s.email && <a href={`mailto:${s.email}`} className="link-u self-start pb-0.5 text-soft hover:text-white">{s.email}</a>}
+          <div className="flex flex-col">
+            <span className="mono mb-2">{d.contact}</span>
+            {s.email && <a href={`mailto:${s.email}`} className="group inline-flex min-h-11 items-center self-start text-soft hover:text-white"><span className="link-u pb-0.5">{s.email}</span></a>}
             {s.socials?.map((x) => (
-              <a key={x.id} href={x.url} target="_blank" rel="noopener" className="link-u self-start pb-0.5 text-soft hover:text-white">{x.label}<span className="sr-only"> ({d.newTab})</span></a>
+              <a key={x.id} href={x.url} target="_blank" rel="noopener" className="group inline-flex min-h-11 items-center self-start text-soft hover:text-white"><span className="link-u pb-0.5">{x.label}</span><span className="sr-only"> ({d.newTab})</span></a>
             ))}
           </div>
         </div>

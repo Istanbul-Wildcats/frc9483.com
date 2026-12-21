@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { PageHeading } from '@/components/site/PageHeading'
-import { SponsorTile } from '@/components/site/SponsorTile'
+import { SponsorGrid } from '@/components/site/SponsorGrid'
 import { buttonVariants } from '@/components/ui/button'
 import { isLocale } from '@/i18n/config'
 import { getPage, getT, global, list } from '@/lib/payload'
@@ -23,16 +23,12 @@ export default async function SponsorsPage({ params }: { params: Promise<{ local
       <PageHeading>{pg.heading}</PageHeading>
       <section className="wrap">
         <h2 className="sec-title mb-10">{d.activeSponsors}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] sm:gap-x-2 sm:gap-y-6">
-          {active.map((s) => <SponsorTile key={s.id} sponsor={s} newTab={d.newTab} />)}
-        </div>
+        <SponsorGrid sponsors={active} newTab={d.newTab} />
       </section>
       {past.length > 0 && pg.show('sponsorsPast') && (
         <section className="wrap pt-20">
           <h2 className="sec-title mb-10">{d.pastSponsors}</h2>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] sm:gap-x-2 sm:gap-y-6">
-            {past.map((s) => <SponsorTile key={s.id} sponsor={s} newTab={d.newTab} />)}
-          </div>
+          <SponsorGrid sponsors={past} newTab={d.newTab} />
         </section>
       )}
       {pg.show('sponsorsCta') && (

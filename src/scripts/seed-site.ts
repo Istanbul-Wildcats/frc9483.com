@@ -184,7 +184,7 @@ const run = async () => {
         ['Avrasya Regional', 'Avrasya Regional', 'Innovation in Control Award (nVent)', 'İnovasyon ve Kontrol Ödülü (nVent)'],
         ['Avrasya Regional', 'Avrasya Regional', 'Regional Winners', 'Regional Winner'],
       ],
-      events: [{ en: 'Istanbul Regional', tr: 'Istanbul Regional', rank: 1, teams: 32, w: 12, l: 0, t: 0, resEn: 'Regional Winners', resTr: 'Regional şampiyonu' }, { en: 'Avrasya Regional', tr: 'Avrasya Regional', rank: 1, teams: 40, w: 8, l: 0, t: 0, resEn: 'Regional Winners', resTr: 'Regional şampiyonu' }, { en: 'Johnson Division', tr: 'Johnson Division', rank: 11, teams: 75, w: 7, l: 3, t: 0, resEn: '', resTr: '' }],
+      events: [{ en: 'Istanbul Regional', tr: 'Istanbul Regional', rank: 1, teams: 32, w: 12, l: 0, t: 0, resEn: 'Regional Winners', resTr: 'Regional Şampiyonu' }, { en: 'Avrasya Regional', tr: 'Avrasya Regional', rank: 1, teams: 40, w: 8, l: 0, t: 0, resEn: 'Regional Winners', resTr: 'Regional Şampiyonu' }, { en: 'Johnson Division', tr: 'Johnson Division', rank: 11, teams: 75, w: 7, l: 3, t: 0, resEn: '', resTr: '' }],
     },
     {
       videos: [['o99StVtb6NM', 'Temiz robot videosu · Galileo Q92', 'Clean robot video · Galileo Q92'], ['a7SIaqHtu7k', '4 L4 + 3 Algae otonomu', '4 L4 + 3 Algae auto'], ['P6JnrWzIK8M', '4 L4 + 3 Algae otonomu (sansürsüz)', '4 L4 + 3 Algae auto (uncensored)'], ['MuF_vgHYVhk', 'Behind the Bumpers', 'Behind the Bumpers']], slug: 'tidehunter', name: 'Tidehunter', season: 2025, game: 'Reefscape', image: img.tidehunter, seasonPhoto: img.crowd,
@@ -195,7 +195,7 @@ const run = async () => {
         ['Marmara Regional', 'Marmara Regional', 'Innovation in Control Award (nVent)', 'İnovasyon ve Kontrol Ödülü (nVent)'],
         ['Marmara Regional', 'Marmara Regional', 'Regional Finalists', 'Regional Finalist'],
       ],
-      events: [{ en: 'Bosphorus Regional', tr: 'Bosphorus Regional', rank: 1, teams: 48, w: 9, l: 0, t: 0, resEn: 'Regional Winners', resTr: 'Regional şampiyonu' }, { en: 'Marmara Regional', tr: 'Marmara Regional', rank: 2, teams: 50, w: 7, l: 1, t: 0, resEn: 'Regional Finalists', resTr: 'Regional finalisti' }, { en: 'Galileo Division', tr: 'Galileo Division', rank: 2, teams: 75, w: 9, l: 1, t: 0, resEn: '', resTr: '' }],
+      events: [{ en: 'Bosphorus Regional', tr: 'Bosphorus Regional', rank: 1, teams: 48, w: 9, l: 0, t: 0, resEn: 'Regional Winners', resTr: 'Regional Şampiyonu' }, { en: 'Marmara Regional', tr: 'Marmara Regional', rank: 2, teams: 50, w: 7, l: 1, t: 0, resEn: 'Regional Finalists', resTr: 'Regional Finalisti' }, { en: 'Galileo Division', tr: 'Galileo Division', rank: 2, teams: 75, w: 9, l: 1, t: 0, resEn: '', resTr: '' }],
     },
     {
       videos: [['YVTp38deSOQ', 'Temiz robot videosu', 'Clean robot video'], ['gJhbDuOYNgo', '7,5 Note otonomu', '7.5 Note auto'], ['8yha1qAHkDs', '7,5 Note otonomu (sansürsüz)', '7.5 Note auto (uncensored)'], ['QSppnOxWbDg', 'Robot POV · Milstein Q67', 'Robot POV · Milstein Q67'], ['jjyVmi1RW9k', 'Robot POV · Milstein Q92', 'Robot POV · Milstein Q92'], ['GaLm00wcnVE', 'Behind the Bumpers', 'Behind the Bumpers']], slug: 'snapfire', name: 'Snapfire', season: 2024, game: 'Crescendo', image: img.snapfire, seasonPhoto: img.p214,
@@ -207,7 +207,7 @@ const run = async () => {
         ['Bosphorus Regional', 'Bosphorus Regional', 'Innovation in Control Award', 'İnovasyon ve Kontrol Ödülü'],
         ['Bosphorus Regional', 'Bosphorus Regional', 'Regional Winners', 'Regional Winner'],
       ],
-      events: [{ en: 'Bosphorus Regional', tr: 'Bosphorus Regional', rank: 7, teams: 51, w: 6, l: 3, t: 0, resEn: 'Regional Winners', resTr: 'Regional şampiyonu' }, { en: 'Marmara Regional', tr: 'Marmara Regional', rank: 1, teams: 53, w: 7, l: 2, t: 0, resEn: 'Regional Winners', resTr: 'Regional şampiyonu' }, { en: 'Milstein Division', tr: 'Milstein Division', rank: 9, teams: 75, w: 8, l: 2, t: 0, resEn: 'Division Winner', resTr: 'Division şampiyonu' }],
+      events: [{ en: 'Bosphorus Regional', tr: 'Bosphorus Regional', rank: 7, teams: 51, w: 6, l: 3, t: 0, resEn: 'Regional Winners', resTr: 'Regional Şampiyonu' }, { en: 'Marmara Regional', tr: 'Marmara Regional', rank: 1, teams: 53, w: 7, l: 2, t: 0, resEn: 'Regional Winners', resTr: 'Regional Şampiyonu' }, { en: 'Milstein Division', tr: 'Milstein Division', rank: 9, teams: 75, w: 8, l: 2, t: 0, resEn: 'Division Winner', resTr: 'Division Şampiyonu' }],
     },
   ]
   for (const r of robots) {
@@ -277,12 +277,12 @@ const run = async () => {
   await upsert(payload, { global: 'home' }, (l) => ({
     heroImage: team, sideImage: img.driverStation, pairImages: ids('p154', 'p108'), heroTitle: 'Overcharge', heroTag: '#9483',
     highlights: [
-      ['2024', 'Milstein Division şampiyonu', 'Milstein Division champions'],
-      ['2024', 'Marmara Regional şampiyonu', 'Marmara Regional winners'],
-      ['2024', 'Bosphorus Regional şampiyonu', 'Bosphorus Regional winners'],
-      ['2025', 'Bosphorus Regional şampiyonu', 'Bosphorus Regional winners'],
-      ['2026', 'İstanbul Regional şampiyonu', 'İstanbul Regional winners'],
-      ['2026', 'Avrasya Regional şampiyonu', 'Avrasya Regional winners'],
+      ['2024', 'Milstein Division Şampiyonu', 'Milstein Division Winners'],
+      ['2024', 'Marmara Regional Şampiyonu', 'Marmara Regional Winners'],
+      ['2024', 'Bosphorus Regional Şampiyonu', 'Bosphorus Regional Winners'],
+      ['2025', 'Bosphorus Regional Şampiyonu', 'Bosphorus Regional Winners'],
+      ['2026', 'İstanbul Regional Şampiyonu', 'Istanbul Regional Winners'],
+      ['2026', 'Avrasya Regional Şampiyonu', 'Avrasya Regional Winners'],
     ].map(([year, tr, en]) => ({ year, title: l === 'tr' ? tr : en })),
     ctaText: l === 'tr' ? 'Takımımıza katılmak ister misin?' : 'Want to join our team?',
   }))
@@ -301,14 +301,14 @@ const run = async () => {
     tagline: l === 'tr' ? 'Sınırların ötesi, robotikte başlıyor.' : 'Beyond limits begins in robotics.',
     stats: [
       ['15', 'Toplam ödül', 'Total awards'],
-      ['6', 'Winner unvanı (5 Regional, 1 Division)', 'Winner titles (5 Regional, 1 Division)'],
+      ['6', 'Winner unvanı (5 Regional, 1 Division)', 'Titles won (5 Regional, 1 Division)'],
       ['3', 'FIRST Championship', 'FIRST Championship trips'],
       ['11', 'Katıldığımız etkinlik', 'Events competed'],
     ].map(([value, tr, en]) => ({ value, label: l === 'tr' ? tr : en })),
     rankings: [
-      ['2024', 'Snapfire', 'Milstein Division şampiyonu', 'Milstein Division winner'],
+      ['2024', 'Snapfire', 'Milstein Division Şampiyonu', 'Milstein Division Winner'],
       ['2025', 'Tidehunter', 'Galileo Division', 'Galileo Division'],
-      ['2026', 'Enigma', 'İstanbul ve Avrasya şampiyonu, Johnson Division', 'İstanbul and Avrasya winners, Johnson Division'],
+      ['2026', 'Enigma', 'İstanbul ve Avrasya Şampiyonu, Johnson Division', 'Istanbul and Avrasya Regional Winners, Johnson Division'],
     ].map(([year, title, tr, en]) => ({ year, title, result: l === 'tr' ? tr : en })),
     teams: (l === 'tr' ? ['Mekanik', 'Yazılım', 'Elektronik', 'Proje ve Sponsorluk'] : ['Mechanical', 'Software', 'Electronics', 'Project and Sponsorship']).map((name) => ({ name })),
   }))
@@ -378,6 +378,7 @@ const run = async () => {
       { label: 'YouTube', url: 'https://www.youtube.com/@frc9483' },
       { label: 'The Blue Alliance', url: 'https://www.thebluealliance.com/team/9483' },
       { label: 'Statbotics', url: 'https://www.statbotics.io/team/9483' },
+      { label: 'Match13', url: 'https://www.match13.com/team/9483' },
     ],
   }))
 

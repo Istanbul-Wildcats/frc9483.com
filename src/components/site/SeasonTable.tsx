@@ -13,39 +13,44 @@ export function SeasonTable({ events, labels }: { events: Events; labels: Labels
   const sum = (k: 'wins' | 'losses' | 'ties') => events.reduce((n, e) => n + (e[k] ?? 0), 0)
   const rec = (w: number, l: number, t: number) => `${w}-${l}-${t}`
   return (
-    // nowrap values + min-width: at 390px the record and header cells stay on one line and the table scrolls instead of breaking
+    // playoffs sit in their own full-width row, so rank and record fit a phone without sideways scrolling
     <div>
       {/* same heading as the "Sezon ödülleri" column so the two columns line up */}
       <h2 className="sec-title mb-8">{labels.title}</h2>
-      <div className="overflow-x-auto">
-      <table className="w-full min-w-[480px] border-collapse text-left">
+      <table className="w-full border-collapse text-left">
       <caption className="sr-only">{labels.title}</caption>
       <thead>
         <tr className="border-b border-line-strong text-sm text-muted">
           <th scope="col" className="py-3 pr-4 text-left font-normal">{labels.event}</th>
-          <th scope="col" className="whitespace-nowrap px-4 py-3 text-left font-normal">{labels.rank}</th>
+          <th scope="col" className="whitespace-nowrap px-2 py-3 text-left font-normal sm:px-4">{labels.rank}</th>
           <th scope="col" className="whitespace-nowrap py-3 pl-4 text-right font-normal">{labels.record}</th>
         </tr>
       </thead>
-      <tbody>
-        {events.map((e) => (
-          <tr key={e.id} className="border-b border-line align-top">
-            <th scope="row" className="py-5 pr-4 text-left font-normal">
+      {events.map((e) => (
+        <tbody key={e.id} className="border-b border-line">
+          <tr className="align-top">
+            <th scope="row" className="py-5 pr-2 text-left font-normal sm:pr-4">
               <span className="block text-[clamp(20px,2vw,26px)] leading-tight">{e.event}</span>
               {e.result && <span className="mono mt-1.5 block text-white">{e.result}</span>}
-              {e.playoffs?.length ? <Playoffs matches={e.playoffs} labels={labels} /> : null}
             </th>
-            <td className="whitespace-nowrap px-4 py-5 text-[clamp(20px,2vw,26px)] tabular-nums leading-tight">
+            <td className="whitespace-nowrap px-2 py-5 text-[clamp(20px,2vw,26px)] tabular-nums leading-tight sm:px-4">
               {e.rank ?? '-'}
               {e.teams ? <span className="text-muted"> / {e.teams}</span> : null}
               {e.teams ? <span className="sr-only"> ({e.teams} {labels.of})</span> : null}
             </td>
-            <td className="whitespace-nowrap py-5 pl-4 text-right text-[clamp(20px,2vw,26px)] tabular-nums leading-tight">
+            <td className="whitespace-nowrap py-5 pl-2 text-right text-[clamp(20px,2vw,26px)] tabular-nums leading-tight sm:pl-4">
               {rec(e.wins ?? 0, e.losses ?? 0, e.ties ?? 0)}
             </td>
           </tr>
-        ))}
-      </tbody>
+          {e.playoffs?.length ? (
+            <tr>
+              <td colSpan={3} className="pb-5">
+                <Playoffs matches={e.playoffs} labels={labels} />
+              </td>
+            </tr>
+          ) : null}
+        </tbody>
+      ))}
       {events.length > 1 && (
         <tfoot>
           <tr>
@@ -57,7 +62,6 @@ export function SeasonTable({ events, labels }: { events: Events; labels: Labels
         </tfoot>
       )}
       </table>
-      </div>
     </div>
   )
 }
@@ -65,7 +69,7 @@ export function SeasonTable({ events, labels }: { events: Events; labels: Labels
 /** Playoff matches of one event, one quiet line each: round, opposing alliance, score and outcome. */
 function Playoffs({ matches, labels }: { matches: NonNullable<Events[number]['playoffs']>; labels: Labels }) {
   return (
-    <div className="mono mt-3">
+    <div className="mono">
       <span className="block text-soft">{labels.playoffs}</span>
       <ul className="mt-1 space-y-1">
         {matches.map((m) => {

@@ -46,18 +46,18 @@
   .sec-title { @apply block text-[clamp(28px,3.4vw,52px)] uppercase leading-[1.05] tracking-[0.01em] text-white; font-family: var(--font-display); text-wrap: balance; }
   .zoom { @apply relative block overflow-hidden bg-panel; }
   /* Robot / product stage: no frame, just a soft backlight and a ground shadow so dark robots separate from the black page */
-  .stage { background: radial-gradient(ellipse 60% 50% at 50% 58%, rgb(255 255 255 / 0.1), transparent 75%); }
+  .stage { background: radial-gradient(ellipse 60% 50% at 50% 58%, rgb(255 255 255 / 0.18), transparent 75%); }
   .stage > img { filter: drop-shadow(0 22px 20px rgb(0 0 0 / 0.9)); }
   .zoom > img { @apply h-full w-full object-cover; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
   /* Every photo reacts to hover (the whole card drives it for linked robot cards) */
-  .zoom:hover > img, a.zoom:focus-visible > img { scale: 1.04; }
+  .zoom:hover > img, a.zoom:focus-visible > img, a.card:focus-visible .zoom > img { scale: 1.04; }
   .row { @apply grid items-center gap-1.5 border-t border-line py-[26px] transition-colors duration-200 md:gap-6; }
   .row:hover { @apply bg-white/[0.04]; }
   a.row:hover { @apply text-white; }
   /* Cards: lift on hover; the whole card (not just the photo) drives the photo zoom */
   .lift { @apply transition-[transform,box-shadow,border-color,background-color] duration-300; }
   .lift:hover { @apply -translate-y-1; }
-  .card:hover a.zoom > img { scale: 1.04; }
+  .card:hover .zoom > img { scale: 1.04; }
   /* Text links: underline grows from the left */
   .link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s; }
   .link-u:hover, .link-u:focus-visible { background-size: 100% 1px; }

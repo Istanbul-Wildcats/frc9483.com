@@ -1,6 +1,7 @@
 import { PageHeading } from '@/components/site/PageHeading'
 import { buttonVariants } from '@/components/ui/button'
 import { isLocale } from '@/i18n/config'
+import { formClosed } from '@/lib/join'
 import { getPage, getT, global } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 
@@ -15,7 +16,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const d = await getT(l)
   const pg = await getPage('join', l)
   const s = await global('site-settings', l)
-  const url = s.forms?.joinUrl
+  const form = s.forms?.joinUrl
+  // no form button once the season's form is closed
+  const url = form && !(await formClosed(form)) ? form : null
   return (
     <>
       <PageHeading>{pg.heading}</PageHeading>
@@ -29,7 +32,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <span className="mono">{d.formHint}</span>
           </>
         ) : (
-          // closed season: never show "fill the form" copy without the button
+          // closed or no form: never show "fill the form" copy without the button
           <p className="h2 max-w-[720px] text-soft">{d.joinClosed}</p>
         )}
       </section>
