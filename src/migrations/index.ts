@@ -13,6 +13,7 @@ import * as migration_20261209_220000_sponsors_labels from './20261209_220000_sp
 import * as migration_20261219_120000_resources_match13 from './20261219_120000_resources_match13';
 import * as migration_20261221_120000_award_and_join_texts from './20261221_120000_award_and_join_texts';
 import * as migration_20261221_220000_capitalize_tr_titles from './20261221_220000_capitalize_tr_titles';
+import * as migration_20261221_230000_footer_match13 from './20261221_230000_footer_match13';
 
 export const migrations = [
   {
@@ -89,5 +90,10 @@ export const migrations = [
     up: migration_20261221_220000_capitalize_tr_titles.up,
     down: migration_20261221_220000_capitalize_tr_titles.down,
     name: '20261221_220000_capitalize_tr_titles',
+  },
+  {
+    up: migration_20261221_230000_footer_match13.up,
+    down: migration_20261221_230000_footer_match13.down,
+    name: '20261221_230000_footer_match13',
   },
 ];

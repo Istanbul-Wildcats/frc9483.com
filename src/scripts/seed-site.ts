@@ -378,6 +378,7 @@ const run = async () => {
       { label: 'YouTube', url: 'https://www.youtube.com/@frc9483' },
       { label: 'The Blue Alliance', url: 'https://www.thebluealliance.com/team/9483' },
       { label: 'Statbotics', url: 'https://www.statbotics.io/team/9483' },
+      { label: 'Match13', url: 'https://www.match13.com/team/9483' },
     ],
   }))
 
