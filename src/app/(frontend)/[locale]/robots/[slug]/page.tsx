@@ -63,8 +63,8 @@ export default async function RobotPage({ params }: { params: Promise<{ locale: 
     <>
       <section className="wrap flex flex-col gap-10 py-12">
         <Link href={`/${l}/robots`} className="inline-flex min-h-11 items-center self-start text-sm text-soft hover:text-white"><ArrowLeft aria-hidden className="size-4" /> {d.back}</Link>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <h1 className={`h1 ${wordmarkClass(r.name)}`}>{r.name}</h1>
+        <div className="flex flex-col gap-4">
+          <h1 lang="en" className={`h1 ${wordmarkClass(r.name)}`}>{r.name}</h1>
           <span className="mono">{[r.season, r.game].filter(Boolean).join(', ')}</span>
         </div>
       </section>

@@ -1,8 +1,8 @@
 import Link from 'next/link'
 
-import { AwardBanners } from '@/components/site/AwardBanners'
 import { Pic } from '@/components/site/Pic'
-import { SponsorTile } from '@/components/site/SponsorTile'
+import { RobotCard } from '@/components/site/RobotCard'
+import { SponsorGrid } from '@/components/site/SponsorGrid'
 import { buttonVariants } from '@/components/ui/button'
 import { isLocale } from '@/i18n/config'
 import { getPage, getT, global, list } from '@/lib/payload'
@@ -29,6 +29,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const seasonRobots = robots.filter((r) => !r.offSeason)
   // up to 5 robots side by side (page widens instead of shrinking cards); 6+ → two rows of 3
   const cols = seasonRobots.length >= 6 ? 3 : Math.max(1, seasonRobots.length)
+  // newest first, like the robots
+  const highlights = [...(home.highlights ?? [])].sort((a, b) => b.year.localeCompare(a.year))
   // hero darkness from the panel (0-100): heaviest where the title sits, so the photo stays visible up top
   const o = Math.min(100, Math.max(0, home.heroOverlay ?? 70)) / 100
   const scrim = `linear-gradient(to bottom, rgb(0 0 0 / ${o * 0.4}) 0%, rgb(0 0 0 / ${o * 0.25}) 35%, rgb(0 0 0 / ${o}) 70%, rgb(0 0 0 / ${Math.min(1, o * 1.35)}) 100%)`
@@ -53,30 +55,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         className="wrap sec !pb-20"
         style={{ maxWidth: seasonRobots.length > 3 && seasonRobots.length < 6 ? cols * 450 + 88 : undefined } as React.CSSProperties}
       >
-        <h2 className="sec-title mb-14 text-center">{d.robotsTitle}</h2>
+        <h2 className="sec-title mb-14">{d.robotsTitle}</h2>
         <div className="robot-grid gap-y-12" style={{ '--robot-cols': cols } as React.CSSProperties}>
-          {seasonRobots.map((r) => (
-            <div key={r.id} className="card lift flex flex-col items-center gap-5 text-center md:gap-7">
-              <Link href={`/${l}/robots/${r.slug}`} className="zoom stage h-[210px] md:h-[380px] w-full"><Pic media={r.image} contain sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" /></Link>
-              <div className="flex flex-col items-center gap-2.5"><span className="mono">{r.season}</span><h3 className={`h2 ${wordmarkClass(r.name)}`}>{r.name}</h3></div>
-              <Link href={`/${l}/robots/${r.slug}`} className={buttonVariants({ variant: 'ghost' })}>{d.detail}</Link>
-            </div>
-          ))}
+          {seasonRobots.map((r) => <RobotCard key={r.id} robot={r} href={`/${l}/robots/${r.slug}`} detail={d.detail} heading="h3" />)}
         </div>
       </section>}
 
       {pg.show('homeAchievements') && <section className="rule wrap sec grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-start gap-16">
         <div>
           <h2 className="sec-title mb-8">{d.achievements}</h2>
-          {home.highlights?.map((h) => (
-            <div key={h.id} className="row grid-cols-[64px_1fr] md:grid-cols-[90px_1fr]"><span className="mono">{h.year}</span><h3 className="h2">{h.title}</h3></div>
+          {highlights.map((h) => (
+            <div key={h.id} className="row grid-cols-[64px_1fr] md:grid-cols-[90px_1fr]"><span className="mono">{h.year}</span><h3 className="text-[clamp(20px,2vw,26px)] leading-tight">{h.title}</h3></div>
           ))}
           <Link href={`/${l}/awards`} className={`${buttonVariants({ variant: 'ghost' })} mt-8`}>{d.allAwards}</Link>
         </div>
-        <div>
-          <div className="zoom h-[200px] md:h-[420px]"><Pic media={home.sideImage} /></div>
-          <AwardBanners awards={robots.flatMap((r) => (r.awards ?? []).map((a) => ({ ...a, season: r.season })))} className="mt-8" />
-        </div>
+        <div className="zoom h-[200px] md:h-[560px]"><Pic media={home.sideImage} /></div>
       </section>}
 
       {pair.length > 0 && pg.show('homePhotos') && (
@@ -88,9 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {sponsors.length > 0 && pg.show('homeSponsors') && (
         <section className="wrap sec !pb-20">
           <h2 className="sec-title mb-10">{d.sponsors}</h2>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] sm:gap-x-2 sm:gap-y-6">
-            {sponsors.map((s) => <SponsorTile key={s.id} sponsor={s} newTab={d.newTab} />)}
-          </div>
+          <SponsorGrid sponsors={sponsors} newTab={d.newTab} />
           <Link href={`/${l}/sponsors`} className={`${buttonVariants({ variant: 'ghost' })} mt-8`}>{d.allSponsors}</Link>
         </section>
       )}

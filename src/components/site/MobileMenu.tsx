@@ -40,7 +40,7 @@ export function MobileMenu({
       {open && (
         <nav id="mobile-menu" aria-label={labels.open} className="absolute inset-x-0 top-full z-40 border-t border-line bg-black px-5 pb-6">
           {links.map((l) => (
-            <Link key={l.id ?? l.href} href={l.href} className="flex min-h-12 items-center border-b border-line text-lg text-soft hover:text-white">
+            <Link key={l.id ?? l.href} href={l.href} aria-current={pathname === l.href ? 'page' : undefined} className="flex min-h-12 items-center border-b border-line text-lg text-soft hover:text-white aria-[current=page]:text-white">
               {l.label}
             </Link>
           ))}
