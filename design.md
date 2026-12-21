@@ -120,10 +120,10 @@ Web'de bu ölçek `clamp()` ile akışkan karşılanır (`.h1` ≈ display-l, `.
 Kartın tamamı tek link; "İncele" hapı yalnızca görsel ipucu. Robot adları `lang="en"` + `uppercase` (Türkçe İ çıkmasın). Bölüm ve sayfa başlıkları her zaman sola hizalı.
 
 ### Sayfa başlığı — `PageHeading`
-`.h1` + `wrap pt-24 pb-14`, sola hizalı. `Mono` yardımcı bileşeni `.mono` span'ı.
+`.h1` + `wrap pt-12 pb-10 md:pt-16`, sola hizalı. `Mono` yardımcı bileşeni `.mono` span'ı.
 
 ### Navigasyon — `SiteNav`
-`wrap flex justify-between py-4`, `9483` yazı logosu, bağlantılar `min-h-11 text-sm tracking-[0.04em] text-soft hover:text-white`; açık sayfa `aria-current` ile beyaz + alt çizgili; ana sayfada başlık düğmesi yok (hero'daki yeter); `xl` altında `MobileMenu` (`menu-in` animasyonu). "Katıl" düğmesi `size=sm`. Dil seçici `LocaleSwitch`.
+`wrap flex justify-between py-4`, `9483` yazı logosu, bağlantılar `min-h-11 text-sm tracking-[0.04em] text-soft hover:text-white`; açık sayfa `aria-current` ile beyaz + alt çizgili; başlıkta düğme yok (sayfalar arasında menü kaymasın); "Katıl" hero'da, mobil menüde ve footer'da; `xl` altında `MobileMenu` (`menu-in` animasyonu). "Katıl" düğmesi `size=sm`. Dil seçici `LocaleSwitch`.
 
 ### Footer — `SiteFooter`
 `.rule pt-20 pb-10`, dev başlık (`clamp 40–160px`), iki sütun bağlantı listesi (`gap-3.5`, `text-soft hover:text-white`), dış bağlantılara `sr-only` "yeni sekme" notu.

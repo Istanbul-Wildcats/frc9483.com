@@ -20,6 +20,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             {nav.links?.filter((l) => !closed.has(l.href)).map((l) => (
               <Link key={l.id} href={`/${locale}${l.href}`} className="group inline-flex min-h-11 items-center self-start text-soft hover:text-white"><span className="link-u pb-0.5">{l.label}</span></Link>
             ))}
+            {!nav.links?.some((l) => l.href === '/join') && <Link href={`/${locale}/join`} className="group inline-flex min-h-11 items-center self-start text-soft hover:text-white"><span className="link-u pb-0.5">{d.join}</span></Link>}
           </div>
           <div className="flex flex-col">
             <span className="mono mb-2">{d.contact}</span>

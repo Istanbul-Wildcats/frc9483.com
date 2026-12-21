@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import type { ReactNode } from 'react'
 
 export function NavLinks({ links }: { links: { id?: string | null; href: string; label: string }[] }) {
   const pathname = usePathname()
@@ -14,9 +13,4 @@ export function NavLinks({ links }: { links: { id?: string | null; href: string;
       </Link>
     )
   })
-}
-
-/** The header is not sticky, so on the home page its button would only ever sit next to the hero's own. */
-export function HideOnHome({ home, children }: { home: string; children: ReactNode }) {
-  return usePathname() === home ? null : children
 }
