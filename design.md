@@ -123,7 +123,7 @@ Kartın tamamı tek link; "İncele" hapı yalnızca görsel ipucu. Robot adları
 `.h1` + `wrap pt-12 pb-10 md:pt-16`, sola hizalı. `Mono` yardımcı bileşeni `.mono` span'ı.
 
 ### Navigasyon — `SiteNav`
-`wrap flex justify-between py-4`, `9483` yazı logosu, bağlantılar `min-h-11 text-sm tracking-[0.04em] text-soft hover:text-white`; açık sayfa `aria-current` ile beyaz + alt çizgili; başlıkta düğme yok (sayfalar arasında menü kaymasın); "Katıl" hero'da, mobil menüde ve footer'da; `xl` altında `MobileMenu` (`menu-in` animasyonu). "Katıl" düğmesi `size=sm`. Dil seçici `LocaleSwitch`.
+`wrap flex justify-between py-4`, `9483` yazı logosu, bağlantılar `min-h-11 text-sm tracking-[0.04em] text-soft hover:text-white`; açık sayfa `aria-current` ile beyaz + alt çizgili; "Katıl" düğmesi masaüstünde her sayfanın başlığında (aynı yerde, menü kaymasın), ayrıca hero'da, mobil menüde ve footer'da. Başvuru formu kapanınca `/join` düğme yerine kapalı notunu gösterir; `xl` altında `MobileMenu` (`menu-in` animasyonu). "Katıl" düğmesi `size=sm`. Dil seçici `LocaleSwitch`.
 
 ### Footer — `SiteFooter`
 `.rule pt-20 pb-10`, dev başlık (`clamp 40–160px`), iki sütun bağlantı listesi (`gap-3.5`, `text-soft hover:text-white`), dış bağlantılara `sr-only` "yeni sekme" notu.

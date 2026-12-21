@@ -21,6 +21,7 @@ export async function SiteNav({ locale }: { locale: Locale }) {
         <nav aria-label="Main" className="hidden flex-wrap items-center justify-end gap-x-7 xl:flex">
           <NavLinks links={links} />
           <LocaleSwitch locale={locale} />
+          <Link href={`/${locale}/join`} className={buttonVariants({ size: 'sm' })}>{d.join}</Link>
         </nav>
         <MobileMenu links={links} labels={{ open: d.menu, close: d.closeMenu }}>
           <LocaleSwitch locale={locale} />

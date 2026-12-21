@@ -87,9 +87,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       )}
 
       {pg.show('homeCta') && (
-        <section className="rule wrap sec flex flex-wrap items-baseline justify-between gap-5">
+        <section className="rule wrap sec flex flex-wrap items-center justify-between gap-5">
           <h3 className="h2">{home.ctaText}</h3>
-          <Link href={`/${l}/join`} className={buttonVariants()}>{d.apply}</Link>
+          <Link href={`/${l}/join`} className={buttonVariants({ size: 'lg' })}>{d.apply}</Link>
         </section>
       )}
     </>

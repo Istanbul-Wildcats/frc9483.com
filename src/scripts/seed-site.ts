@@ -277,12 +277,12 @@ const run = async () => {
   await upsert(payload, { global: 'home' }, (l) => ({
     heroImage: team, sideImage: img.driverStation, pairImages: ids('p154', 'p108'), heroTitle: 'Overcharge', heroTag: '#9483',
     highlights: [
-      ['2024', 'Milstein Division şampiyonu', 'Milstein Division champions'],
-      ['2024', 'Marmara Regional şampiyonu', 'Marmara Regional winners'],
-      ['2024', 'Bosphorus Regional şampiyonu', 'Bosphorus Regional winners'],
-      ['2025', 'Bosphorus Regional şampiyonu', 'Bosphorus Regional winners'],
-      ['2026', 'İstanbul Regional şampiyonu', 'İstanbul Regional winners'],
-      ['2026', 'Avrasya Regional şampiyonu', 'Avrasya Regional winners'],
+      ['2024', 'Milstein Division şampiyonu', 'Milstein Division Winners'],
+      ['2024', 'Marmara Regional şampiyonu', 'Marmara Regional Winners'],
+      ['2024', 'Bosphorus Regional şampiyonu', 'Bosphorus Regional Winners'],
+      ['2025', 'Bosphorus Regional şampiyonu', 'Bosphorus Regional Winners'],
+      ['2026', 'İstanbul Regional şampiyonu', 'Istanbul Regional Winners'],
+      ['2026', 'Avrasya Regional şampiyonu', 'Avrasya Regional Winners'],
     ].map(([year, tr, en]) => ({ year, title: l === 'tr' ? tr : en })),
     ctaText: l === 'tr' ? 'Takımımıza katılmak ister misin?' : 'Want to join our team?',
   }))
@@ -301,14 +301,14 @@ const run = async () => {
     tagline: l === 'tr' ? 'Sınırların ötesi, robotikte başlıyor.' : 'Beyond limits begins in robotics.',
     stats: [
       ['15', 'Toplam ödül', 'Total awards'],
-      ['6', 'Winner unvanı (5 Regional, 1 Division)', 'Winner titles (5 Regional, 1 Division)'],
+      ['6', 'Winner unvanı (5 Regional, 1 Division)', 'Titles won (5 Regional, 1 Division)'],
       ['3', 'FIRST Championship', 'FIRST Championship trips'],
       ['11', 'Katıldığımız etkinlik', 'Events competed'],
     ].map(([value, tr, en]) => ({ value, label: l === 'tr' ? tr : en })),
     rankings: [
-      ['2024', 'Snapfire', 'Milstein Division şampiyonu', 'Milstein Division winner'],
+      ['2024', 'Snapfire', 'Milstein Division şampiyonu', 'Milstein Division Winner'],
       ['2025', 'Tidehunter', 'Galileo Division', 'Galileo Division'],
-      ['2026', 'Enigma', 'İstanbul ve Avrasya şampiyonu, Johnson Division', 'İstanbul and Avrasya winners, Johnson Division'],
+      ['2026', 'Enigma', 'İstanbul ve Avrasya şampiyonu, Johnson Division', 'Istanbul and Avrasya Regional Winners, Johnson Division'],
     ].map(([year, title, tr, en]) => ({ year, title, result: l === 'tr' ? tr : en })),
     teams: (l === 'tr' ? ['Mekanik', 'Yazılım', 'Elektronik', 'Proje ve Sponsorluk'] : ['Mechanical', 'Software', 'Electronics', 'Project and Sponsorship']).map((name) => ({ name })),
   }))
